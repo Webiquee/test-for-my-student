@@ -1,1 +1,50 @@
+<!DOCTYPE html>
+<html lang="hy">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Լիդա Մելիքյան | Մաշկաբան</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Armenian:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #5B8DB8;
+            --primary-dark: #3A6A94;
+            --primary-light: #E8F0F8;
+            --accent: #7BA7CC;
+            --text-dark: #2C3E50;
+            --text-medium: #5A6C7D;
+            --text-light: #8899A6;
+            --white: #FFFFFF;
+            --bg: #F4F7FA;
+            --shadow: 0 10px 40px rgba(91, 141, 184, 0.12);
+            --shadow-sm: 0 4px 15px rgba(91, 141, 184, 0.08);
+            --radius: 16px;
+            --radius-sm: 10px;
+        }
 
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Noto Sans Armenian', 'Segoe UI', sans-serif;
+            background: var(--bg);
+            color: var(--text-dark);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        /* ── NAVBAR ── */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(91, 141, 184, 0.1);
+            transition: all 0.3s ease
