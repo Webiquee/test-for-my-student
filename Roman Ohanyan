@@ -1,1 +1,1235 @@
 
+<!DOCTYPE html>
+<html lang="hy">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ռոման Օհանյան | Պլաստիկ Միկրովիրաբույժ</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Armenian:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1E5F8C;
+            --primary-dark: #14456A;
+            --primary-light: #E3EEF7;
+            --accent: #2D7AB5;
+            --text-dark: #1A2A3A;
+            --text-medium: #4A5A6A;
+            --text-light: #7A8A9A;
+            --white: #FFFFFF;
+            --bg: #F5F8FA;
+            --shadow: 0 10px 40px rgba(30, 95, 140, 0.12);
+            --shadow-sm: 0 4px 15px rgba(30, 95, 140, 0.08);
+            --radius: 16px;
+            --radius-sm: 10px;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Noto Sans Armenian', 'Segoe UI', sans-serif;
+            background: var(--bg);
+            color: var(--text-dark);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        /* NAVBAR */
+        .navbar {
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(30, 95, 140, 0.1);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 72px;
+        }
+
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            color: var(--primary-dark);
+            font-weight: 700;
+            font-size: 1.15rem;
+        }
+
+        .nav-logo svg { width: 36px; height: 36px; }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-medium);
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        .nav-links a:hover { color: var(--primary); }
+
+        .nav-phone {
+            background: var(--primary);
+            color: var(--white) !important;
+            padding: 10px 22px;
+            border-radius: 50px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .nav-phone:hover { background: var(--primary-dark); color: var(--white) !important; }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            background: none;
+            border: none;
+            padding: 5px;
+        }
+
+        .hamburger span {
+            width: 26px; height: 2.5px;
+            background: var(--text-dark);
+            border-radius: 2px;
+            transition: all 0.3s;
+        }
+
+        /* HERO */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 100px 2rem 60px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%; right: -20%;
+            width: 700px; height: 700px;
+            background: radial-gradient(circle, rgba(30,95,140,0.08) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .hero-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+            width: 100%;
+        }
+
+        .hero-text { animation: fadeInUp 0.8s ease; }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--primary-light);
+            color: var(--primary);
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-badge .dot {
+            width: 8px; height: 8px;
+            background: var(--primary);
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.4; }
+        }
+
+        .hero-name {
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            line-height: 1.2;
+            margin-bottom: 0.5rem;
+        }
+
+        .hero-specialty {
+            font-size: 1.35rem;
+            color: var(--primary);
+            font-weight: 500;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-desc {
+            font-size: 1.05rem;
+            color: var(--text-medium);
+            margin-bottom: 2rem;
+            max-width: 500px;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 14px 32px;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s;
+            cursor: pointer;
+            border: none;
+            font-family: inherit;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: var(--white);
+            box-shadow: 0 4px 20px rgba(30, 95, 140, 0.3);
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+
+        .btn-outline:hover {
+            background: var(--primary);
+            color: var(--white);
+        }
+
+        .hero-image-wrapper {
+            display: flex;
+            justify-content: center;
+            animation: fadeInRight 0.8s ease;
+        }
+
+        .hero-image-container {
+            position: relative;
+            width: 400px;
+            height: 500px;
+        }
+
+        .hero-image-bg {
+            position: absolute;
+            top: 20px; left: 20px;
+            right: -20px; bottom: -20px;
+            background: linear-gradient(135deg, var(--primary-light), rgba(45,122,181,0.15));
+            border-radius: 30px;
+            z-index: 0;
+        }
+
+        .hero-image {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: top center;
+            border-radius: 24px;
+            box-shadow: var(--shadow);
+            background: #dfe9f3;
+        }
+
+        .hero-float-card {
+            position: absolute;
+            background: var(--white);
+            border-radius: var(--radius-sm);
+            padding: 14px 20px;
+            box-shadow: var(--shadow-sm);
+            z-index: 2;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .hero-float-card.card-1 {
+            bottom: 40px; left: -40px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .hero-float-card.card-2 {
+            top: 40px; right: -30px;
+            animation-delay: 1.5s;
+        }
+
+        .float-icon {
+            width: 42px; height: 42px;
+            background: var(--primary-light);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+
+        .float-label { font-size: 0.75rem; color: var(--text-light); }
+        .float-value { font-size: 0.95rem; font-weight: 700; color: var(--text-dark); }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeInRight {
+            from { opacity: 0; transform: translateX(30px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        /* SECTIONS */
+        .section { padding: 80px 2rem; }
+        .section-container { max-width: 1200px; margin: 0 auto; }
+
+        .section-header { text-align: center; margin-bottom: 3.5rem; }
+
+        .section-label {
+            display: inline-block;
+            background: var(--primary-light);
+            color: var(--primary);
+            padding: 6px 18px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .section-title {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 0.5rem;
+        }
+
+        .section-subtitle {
+            font-size: 1.05rem;
+            color: var(--text-light);
+            max-width: 550px;
+            margin: 0 auto;
+        }
+
+        /* ABOUT */
+        .about-section { background: var(--white); }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .about-stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+
+        .stat-card {
+            background: var(--bg);
+            border-radius: var(--radius);
+            padding: 2rem;
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            line-height: 1;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: var(--text-medium);
+            font-weight: 500;
+        }
+
+        .about-content h3 {
+            font-size: 1.6rem;
+            margin-bottom: 1rem;
+            color: var(--text-dark);
+        }
+
+        .about-content p {
+            color: var(--text-medium);
+            margin-bottom: 1rem;
+        }
+
+        .about-features { list-style: none; margin-top: 1.5rem; }
+
+        .about-features li {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 10px 0;
+            color: var(--text-medium);
+        }
+
+        .about-features li .check {
+            width: 24px; height: 24px;
+            background: var(--primary-light);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+            font-size: 0.8rem;
+            flex-shrink: 0;
+        }
+
+        /* TIMELINE */
+        .experience-section { background: var(--bg); }
+
+        .timeline {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 24px; top: 0; bottom: 0;
+            width: 3px;
+            background: linear-gradient(to bottom, var(--primary), var(--accent));
+            border-radius: 3px;
+        }
+
+        .timeline-item {
+            position: relative;
+            padding-left: 70px;
+            padding-bottom: 2.5rem;
+        }
+
+        .timeline-item:last-child { padding-bottom: 0; }
+
+        .timeline-dot {
+            position: absolute;
+            left: 14px; top: 6px;
+            width: 24px; height: 24px;
+            background: var(--white);
+            border: 3px solid var(--primary);
+            border-radius: 50%;
+            z-index: 1;
+        }
+
+        .timeline-item:first-child .timeline-dot {
+            background: var(--primary);
+            box-shadow: 0 0 0 6px rgba(30,95,140,0.15);
+        }
+
+        .timeline-card {
+            background: var(--white);
+            border-radius: var(--radius);
+            padding: 1.8rem;
+            box-shadow: var(--shadow-sm);
+            transition: all 0.3s;
+        }
+
+        .timeline-card:hover {
+            transform: translateX(6px);
+            box-shadow: var(--shadow);
+        }
+
+        .timeline-year {
+            display: inline-block;
+            background: var(--primary-light);
+            color: var(--primary);
+            padding: 4px 14px;
+            border-radius: 50px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            margin-bottom: 0.8rem;
+        }
+
+        .timeline-role {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 0.3rem;
+        }
+
+        .timeline-org {
+            font-size: 0.95rem;
+            color: var(--primary);
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline-desc {
+            font-size: 0.92rem;
+            color: var(--text-light);
+        }
+
+        /* EDUCATION */
+        .education-section { background: var(--white); }
+
+        .education-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+            gap: 1.5rem;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .education-card {
+            background: var(--bg);
+            border-radius: var(--radius);
+            padding: 2rem;
+            transition: all 0.3s;
+            border-left: 4px solid var(--primary);
+        }
+
+        .education-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow);
+        }
+
+        .education-year {
+            display: inline-block;
+            background: var(--primary-light);
+            color: var(--primary);
+            padding: 4px 14px;
+            border-radius: 50px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .education-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 0.5rem;
+        }
+
+        .education-school {
+            font-size: 0.95rem;
+            color: var(--primary);
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+        }
+
+        .education-degree {
+            font-size: 0.92rem;
+            color: var(--text-medium);
+        }
+
+        /* LANGUAGES */
+        .languages-section { background: var(--bg); }
+
+        .languages-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .language-card {
+            background: var(--white);
+            border-radius: var(--radius);
+            padding: 2rem;
+            text-align: center;
+            box-shadow: var(--shadow-sm);
+            transition: all 0.3s;
+        }
+
+        .language-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow);
+        }
+
+        .language-flag {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .language-name {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 0.5rem;
+        }
+
+        .language-level {
+            font-size: 0.95rem;
+            color: var(--primary);
+            font-weight: 500;
+            margin-bottom: 1rem;
+        }
+
+        .language-bar {
+            height: 8px;
+            background: var(--bg);
+            border-radius: 50px;
+            overflow: hidden;
+        }
+
+        .language-bar-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            border-radius: 50px;
+            transition: width 1s ease;
+        }
+
+        /* CONTACT */
+        .contact-section { background: var(--white); }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+        }
+
+        .contact-info-cards {
+            display: flex;
+            flex-direction: column;
+            gap: 1.2rem;
+        }
+
+        .contact-card {
+            background: var(--bg);
+            border-radius: var(--radius);
+            padding: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            transition: all 0.3s;
+        }
+
+        .contact-card:hover {
+            transform: translateX(4px);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .contact-card-icon {
+            width: 50px; height: 50px;
+            background: var(--primary-light);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .contact-card-icon svg {
+            width: 22px; height: 22px;
+            stroke: var(--primary);
+        }
+
+        .contact-card-label {
+            font-size: 0.82rem;
+            color: var(--text-light);
+            margin-bottom: 2px;
+        }
+
+        .contact-card-value {
+            font-size: 1.05rem;
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        .contact-card-value a {
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        .contact-form-wrapper {
+            background: var(--bg);
+            border-radius: var(--radius);
+            padding: 2.5rem;
+        }
+
+        .contact-form-wrapper h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+            color: var(--text-dark);
+        }
+
+        .contact-form-wrapper > p {
+            color: var(--text-light);
+            font-size: 0.92rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group { margin-bottom: 1.2rem; }
+
+        .form-group label {
+            display: block;
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: var(--text-medium);
+            margin-bottom: 6px;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid #E8ECF0;
+            border-radius: var(--radius-sm);
+            font-size: 0.95rem;
+            font-family: inherit;
+            transition: all 0.3s;
+            background: var(--white);
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px rgba(30,95,140,0.1);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .form-submit {
+            width: 100%;
+            padding: 14px;
+            background: var(--primary);
+            color: var(--white);
+            border: none;
+            border-radius: var(--radius-sm);
+            font-size: 1rem;
+            font-weight: 600;
+            font-family: inherit;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .form-submit:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+
+        /* FOOTER */
+        .footer {
+            background: var(--text-dark);
+            color: rgba(255,255,255,0.7);
+            padding: 3rem 2rem;
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--white);
+            font-weight: 700;
+        }
+
+        .footer-text { font-size: 0.9rem; }
+
+        .footer-socials {
+            display: flex;
+            gap: 12px;
+        }
+
+        .footer-socials a {
+            width: 40px; height: 40px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+            text-decoration: none;
+        }
+
+        .footer-socials a:hover {
+            background: var(--primary);
+            transform: translateY(-2px);
+        }
+
+        .footer-socials a svg {
+            width: 18px; height: 18px;
+            fill: white;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 992px) {
+            .hero-container { grid-template-columns: 1fr; text-align: center; }
+            .hero-text { order: 2; }
+            .hero-image-wrapper { order: 1; }
+            .hero-desc { margin: 0 auto 2rem; }
+            .hero-actions { justify-content: center; }
+            .hero-image-container { width: 320px; height: 400px; }
+            .hero-name { font-size: 2.4rem; }
+            .about-grid { grid-template-columns: 1fr; }
+            .contact-grid { grid-template-columns: 1fr; }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 72px; left: 0; right: 0;
+                background: var(--white);
+                flex-direction: column;
+                padding: 1.5rem 2rem;
+                gap: 1rem;
+                box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            }
+            .nav-links.active { display: flex; }
+            .hamburger { display: flex; }
+            .hamburger.active span:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
+            .hamburger.active span:nth-child(2) { opacity: 0; }
+            .hamburger.active span:nth-child(3) { transform: rotate(-45deg) translate(5px, -5px); }
+            .hero-name { font-size: 2rem; }
+            .hero-image-container { width: 260px; height: 340px; }
+            .hero-float-card { display: none; }
+            .section-title { font-size: 1.7rem; }
+            .footer-container { flex-direction: column; text-align: center; }
+        }
+
+        /* SCROLL REVEAL */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="#" class="nav-logo">
+                <svg viewBox="0 0 36 36" fill="none">
+                    <rect width="36" height="36" rx="10" fill="#1E5F8C"/>
+                    <path d="M10 18h16M18 10v16" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+                </svg>
+                Ռոման Օհանյան
+            </a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#about">Մասին</a></li>
+                <li><a href="#experience">Փորձ</a></li>
+                <li><a href="#education">Կրթություն</a></li>
+                <li><a href="#languages">Լեզուներ</a></li>
+                <li><a href="#contact">Կապ</a></li>
+                <li><a href="tel:+37496777388" class="nav-phone">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+                    +374 96 77 73 88
+                </a></li>
+            </ul>
+            <button class="hamburger" id="hamburger">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="hero-container">
+            <div class="hero-text">
+                <div class="hero-badge">
+                    <span class="dot"></span>
+                    Հասանելի է խորհրդատվության համար
+                </div>
+                <h1 class="hero-name">Ռոման Օհանյան</h1>
+                <p class="hero-specialty">Պլաստիկ Միկրովիրաբույժ</p>
+                <p class="hero-desc">
+                    Որակյալ պլաստիկ և միկրովիրաբույժ՝ բազմամյա փորձով և ռազմաբժշկական նախապատրաստությամբ:
+                    Անհատական մոտեցում յուրաքանչյուր հիվանդի:
+                </p>
+                <div class="hero-actions">
+                    <a href="#contact" class="btn btn-primary">
+                        📞 Կապ հաստատել
+                    </a>
+                    <a href="tel:+37496777388" class="btn btn-outline">
+                        Զանգահարել
+                    </a>
+                </div>
+            </div>
+            <div class="hero-image-wrapper">
+                <div class="hero-image-container">
+                    <div class="hero-image-bg"></div>
+                    <img 
+                        src="doctor-roman.jpg" 
+                        alt="Ռոման Օհանյան - Պլաստիկ Միկրովիրաբույժ" 
+                        class="hero-image"
+                        onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=800&q=80';"
+                    >
+                    <div class="hero-float-card card-1">
+                        <div class="float-icon">🏥</div>
+                        <div>
+                            <div class="float-label">Աշխատավայր</div>
+                            <div class="float-value">Հերացի թիվ 1</div>
+                        </div>
+                    </div>
+                    <div class="hero-float-card card-2">
+                        <div class="float-icon">📅</div>
+                        <div>
+                            <div class="float-label">Փորձ</div>
+                            <div class="float-value">7+ տարի</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="section about-section" id="about">
+        <div class="section-container">
+            <div class="about-grid">
+                <div class="about-stats reveal">
+                    <div class="stat-card">
+                        <div class="stat-number">7+</div>
+                        <div class="stat-label">Տարվա փորձ</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">500+</div>
+                        <div class="stat-label">Բավարարված հիվանդներ</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">3</div>
+                        <div class="stat-label">Մասնագիտական ուղղություններ</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">2</div>
+                        <div class="stat-label">Բարձրագույն կրթություն</div>
+                    </div>
+                </div>
+                <div class="about-content reveal">
+                    <h3>Մասնագիտական մոտեցում ձեր առողջությանը</h3>
+                    <p>
+                        Ռոման Օհանյանը որակյալ պլաստիկ և միկրովիրաբույժ է, ով ունի ռազմաբժշկական նախապատրաստություն և բազմամյա փորձ շտապ օգնության ոլորտում:
+                    </p>
+                    <ul class="about-features">
+                        <li><span class="check">✓</span> Պլաստիկ վիրաբուժություն</li>
+                        <li><span class="check">✓</span> Միկրովիրաբուժություն</li>
+                        <li><span class="check">✓</span> Շտապ վիրաբուժական օգնություն</li>
+                        <li><span class="check">✓</span> Ռազմաբժշկական փորձ</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section class="section experience-section" id="experience">
+        <div class="section-container">
+            <div class="section-header">
+                <span class="section-label">Գործունեություն</span>
+                <h2 class="section-title">Աշխատանքային Փորձ</h2>
+                <p class="section-subtitle">Իմ մասնագիտական ուղին</p>
+            </div>
+            <div class="timeline">
+                <div class="timeline-item reveal">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-card">
+                        <span class="timeline-year">2026 – մինչ այսօր</span>
+                        <h4 class="timeline-role">Պլաստիկ և Միկրովիրաբույժ</h4>
+                        <p class="timeline-org">Հերացի թիվ 1 համալսարանական հիվանդանոցային համալիր</p>
+                        <p class="timeline-desc">Պլաստիկ և միկրովիրաբուժական միջամտություններ:</p>
+                    </div>
+                </div>
+                <div class="timeline-item reveal">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-card">
+                        <span class="timeline-year">2021 – 2025</span>
+                        <h4 class="timeline-role">Օրդինատոր</h4>
+                        <p class="timeline-org">«Հերացի» թիվ 1 համալսարանական հիվանդանոց</p>
+                        <p class="timeline-desc">Մասնագիտական վերապատրաստում պլաստիկ վիրաբուժության ոլորտում:</p>
+                    </div>
+                </div>
+                <div class="timeline-item reveal">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-card">
+                        <span class="timeline-year">2020 – 2021</span>
+                        <h4 class="timeline-role">Բուժծառայության լեյտենանտ</h4>
+                        <p class="timeline-org">Ծառայություն ԼՂՀ</p>
+                        <p class="timeline-desc">Ռազմաբժշկական ծառայություն Լեռնային Ղարաբաղում:</p>
+                    </div>
+                </div>
+                <div class="timeline-item reveal">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-card">
+                        <span class="timeline-year">2019 – մինչ այսօր</span>
+                        <h4 class="timeline-role">Բժիշկ</h4>
+                        <p class="timeline-org">Շտապ օգնություն</p>
+                        <p class="timeline-desc">Շտապ բժշկական օգնություն և հրատապ վիրաբուժական միջամտություններ:</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- EDUCATION -->
+    <section class="section education-section" id="education">
+        <div class="section-container">
+            <div class="section-header">
+                <span class="section-label">Կրթություն</span>
+                <h2 class="section-title">Կրթական Ուղի</h2>
+                <p class="section-subtitle">Իմ կրթությունը և որակավորումները</p>
+            </div>
+            <div class="education-grid">
+                <div class="education-card reveal">
+                    <span class="education-year">2019 – 2020</span>
+                    <h4 class="education-title">Ինտերնատուրա</h4>
+                    <p class="education-school">Երևանի Մխիթար Հերացու անվան պետական բժշկական համալսարան</p>
+                    <p class="education-degree">Ռազմաբժշկական ֆակուլտետի ինտերնատուրա</p>
+                </div>
+                <div class="education-card reveal">
+                    <span class="education-year">2013 – 2019</span>
+                    <h4 class="education-title">Բակալավր</h4>
+                    <p class="education-school">Երևանի Մխիթար Հերացու անվան պետական բժշկական համալսարան</p>
+                    <p class="education-degree">Բուժական գործ</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- LANGUAGES -->
+    <section class="section languages-section" id="languages">
+        <div class="section-container">
+            <div class="section-header">
+                <span class="section-label">Լեզուներ</span>
+                <h2 class="section-title">Լեզվական Հմտություններ</h2>
+            </div>
+            <div class="languages-grid">
+                <div class="language-card reveal">
+                    <div class="language-flag">🇦🇲</div>
+                    <h4 class="language-name">Հայերեն</h4>
+                    <p class="language-level">Մայրենի</p>
+                    <div class="language-bar">
+                        <div class="language-bar-fill" style="width: 100%;"></div>
+                    </div>
+                </div>
+                <div class="language-card reveal">
+                    <div class="language-flag">🇷🇺</div>
+                    <h4 class="language-name">Ռուսերեն</h4>
+                    <p class="language-level">Ազատ հաղորդակցություն</p>
+                    <div class="language-bar">
+                        <div class="language-bar-fill" style="width: 85%;"></div>
+                    </div>
+                </div>
+                <div class="language-card reveal">
+                    <div class="language-flag">🇬🇧</div>
+                    <h4 class="language-name">Անգլերեն</h4>
+                    <p class="language-level">Սկսնակ մակարդակ</p>
+                    <div class="language-bar">
+                        <div class="language-bar-fill" style="width: 30%;"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="section contact-section" id="contact">
+        <div class="section-container">
+            <div class="section-header">
+                <span class="section-label">Կապ</span>
+                <h2 class="section-title">Կապվեք Ինձ Հետ</h2>
+                <p class="section-subtitle">Գրանցվեք ընդունելության կամ ստացեք խորհրդատվություն</p>
+            </div>
+            <div class="contact-grid">
+                <div class="contact-info-cards reveal">
+                    <div class="contact-card">
+                        <div class="contact-card-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+                        </div>
+                        <div>
+                            <div class="contact-card-label">Հեռախոսահամար</div>
+                            <div class="contact-card-value"><a href="tel:+37496777388">+374 96 77 73 88</a></div>
+                        </div>
+                    </div>
+                    <div class="contact-card">
+                        <div class="contact-card-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                        </div>
+                        <div>
+                            <div class="contact-card-label">Էլեկտրոնային հասցե</div>
+                            <div class="contact-card-value"><a href="mailto:ohanyan2022@internet.ru">ohanyan2022@internet.ru</a></div>
+                        </div>
+                    </div>
+                    <div class="contact-card">
+                        <div class="contact-card-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                        </div>
+                        <div>
+                            <div class="contact-card-label">Աշխատավայր</div>
+                            <div class="contact-card-value">Հերացի թիվ 1 համալսարանական հիվանդանոցային համալիր</div>
+                        </div>
+                    </div>
+                    <div class="contact-card">
+                        <div class="contact-card-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                        </div>
+                        <div>
+                            <div class="contact-card-label">Ծննդյան ամսաթիվ</div>
+                            <div class="contact-card-value">22.12.1995</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="contact-form-wrapper reveal">
+                    <h3>Գրանցվել ընդունելության</h3>
+                    <p>Լրացրեք ձեր տվյալները և մենք կկապվենք ձեզ հետ:</p>
+                    <form id="contactForm">
+                        <div class="form-group">
+                            <label for="name">Անուն Ազգանուն</label>
+                            <input type="text" id="name" placeholder="Ձեր անունը" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Հեռախոսահամար</label>
+                            <input type="tel" id="phone" placeholder="+374 __ ___ ___" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Հաղորդագրություն</label>
+                            <textarea id="message" placeholder="Նկարագրեք ձեր խնդիրը..."></textarea>
+                        </div>
+                        <button type="submit" class="form-submit">Ուղարկել հայտը</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-logo">
+                <svg width="32" height="32" viewBox="0 0 36 36" fill="none">
+                    <rect width="36" height="36" rx="10" fill="#1E5F8C"/>
+                    <path d="M10 18h16M18 10v16" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+                </svg>
+                Ռոման Օհանյան
+            </div>
+            <p class="footer-text">© 2026 Ռոման Օհանյան. Բոլոր իրավունքները պաշտպանված են:</p>
+            <div class="footer-socials">
+                <a href="#" aria-label="Facebook">
+                    <svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
+                </a>
+                <a href="#" aria-label="Instagram">
+                    <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5" fill="none" stroke="white" stroke-width="2"/><circle cx="12" cy="12" r="5" fill="none" stroke="white" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.5" fill="white"/></svg>
+                </a>
+                <a href="#" aria-label="LinkedIn">
+                    <svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2zM4 6a2 2 0 100-4 2 2 0 000 4z"/></svg>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Hamburger menu
+        const hamburger = document.getElementById('hamburger');
+        const navLinks = document.getElementById('navLinks');
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('active');
+            navLinks.classList.toggle('active');
+        });
+
+        navLinks.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                hamburger.classList.remove('active');
+                navLinks.classList.remove('active');
+            });
+        });
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // Scroll reveal
+        const revealElements = document.querySelectorAll('.reveal');
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.15 });
+
+        revealElements.forEach(el => revealObserver.observe(el));
+
+        // Form
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const btn = this.querySelector('.form-submit');
+            btn.textContent = '✓ Հայտն ուղարկված է!';
+            btn.style.background = '#27ae60';
+            setTimeout(() => {
+                btn.textContent = 'Ուղարկել հայտը';
+                btn.style.background = '';
+                this.reset();
+            }, 3000);
+        });
+    </script>
+</body>
+</html>
